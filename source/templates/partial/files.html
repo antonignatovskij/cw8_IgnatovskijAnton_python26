@@ -1,0 +1,17 @@
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+    {% for file in files %}
+        <div class="col">
+            <article class="card h-100">
+                <div class="card-body">
+                    <h2 class="h5 text-break">
+                        <a href="{% url 'file_app:file_detail' file.pk %}">{{ file.description }}</a>
+                    </h2>
+                    {% include 'partial/file_counter.html' %}
+                    <a class="btn btn-sm btn-outline-primary" href="{% url 'file_app:file_download' file.pk %}">Скачать</a>
+                </div>
+            </article>
+        </div>
+    {% empty %}
+        <div class="col"><p class="text-body-secondary">Файлы не найдены.</p></div>
+    {% endfor %}
+</div>

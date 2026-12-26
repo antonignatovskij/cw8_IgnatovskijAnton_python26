@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <h1 class="h3 mb-0">Список файлов</h1>
+        <a class="btn btn-primary" href="{% url 'file_app:file_create' %}">Загрузить файл</a>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2 mb-3">
+        {% include 'partial/simple_search.html' %}
+        <div class="btn-group" role="group" aria-label="Сортировка по дате">
+            <a class="btn btn-outline-secondary{% if sort == 'desc' %} active{% endif %}"
+               href="{% querystring sort='desc' %}"{% if sort == 'desc' %} aria-current="true"{% endif %}>Сначала новые</a>
+            <a class="btn btn-outline-secondary{% if sort == 'asc' %} active{% endif %}"
+               href="{% querystring sort='asc' %}"{% if sort == 'asc' %} aria-current="true"{% endif %}>Сначала старые</a>
+        </div>
+    </div>
+
+    {% include 'partial/files.html' %}
+    {% if is_paginated %}
+        {% include 'partial/pagination.html' %}
+    {% endif %}
+{% endblock %}

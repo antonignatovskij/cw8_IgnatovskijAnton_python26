@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block title %}Редактирование файла · Файлы{% endblock %}
+
+{% block content %}
+    <div class="col-lg-7">
+        <h1 class="h3">Редактировать файл</h1>
+        <p class="text-break">{{ file.description }} · Скачан: {{ file.downloads_counter|default_if_none:0 }} раз</p>
+        {% url 'file_app:file_detail' file.pk as cancel_url %}
+        {% include 'partial/form.html' %}
+    </div>
+{% endblock %}

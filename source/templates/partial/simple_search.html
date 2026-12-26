@@ -1,0 +1,11 @@
+<form method="get" role="search">
+    <input type="hidden" name="sort" value="{{ sort }}">
+    <label class="visually-hidden" for="{{ form.search.id_for_label }}">{{ form.search.label }}</label>
+    <div class="input-group">
+        {{ form.search }}
+        <button class="btn btn-outline-secondary" type="submit">Найти</button>
+    </div>
+    {% for error in form.search.errors %}
+        <div class="text-danger small">{{ error }}</div>
+    {% endfor %}
+</form>

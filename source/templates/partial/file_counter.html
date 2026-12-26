@@ -1,0 +1,11 @@
+<p class="small text-body-secondary mb-2">Скачан: {{ file.downloads_counter }} раз</p>
+<p>
+    Автор:
+    {% if file.author %}
+        <a href="{% url 'user_detail' file.author_id %}">{{ file.author.get_username }}</a>
+    {% else %}
+        Аноним
+    {% endif %}
+    <br>
+    <time datetime="{{ file.created_at|date:'c' }}">{{ file.created_at|date:'d.m.Y H:i' }}</time>
+</p>

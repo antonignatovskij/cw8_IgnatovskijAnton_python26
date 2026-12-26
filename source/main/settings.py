@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'django_bootstrap5',
     'rest_framework',
     'accounts',
+    'file_app',
 ]
 
 MIDDLEWARE = [

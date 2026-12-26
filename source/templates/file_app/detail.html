@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ file.description }} · Файлы{% endblock %}
+
+{% block content %}
+    <a href="{% url 'file_app:file_list' %}">К списку файлов</a>
+
+    <article class="card mt-3">
+        <div class="card-body">
+            <h1 class="h3 text-break">{{ file.description }}</h1>
+            {% include 'partial/file_counter.html' %}
+
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-primary" href="{% url 'file_app:file_download' file.pk %}">Скачать</a>
+                <a class="btn btn-outline-secondary" href="{% url 'file_app:file_update' file.pk %}">Редактировать</a>
+                <a class="btn btn-outline-danger" href="{% url 'file_app:file_delete' file.pk %}">Удалить</a>
+            </div>
+        </div>
+    </article>
+{% endblock %}

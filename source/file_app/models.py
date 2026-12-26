@@ -1,3 +1,5 @@
+import uuid
+
 from django.contrib.auth import get_user_model
 from django.core.validators import MinValueValidator
 from django.db import models
@@ -25,7 +27,15 @@ class File(models.Model):
     created_at = models.DateTimeField(auto_now_add=True, verbose_name='Дата создания')
     downloads_counter = models.IntegerField(null=True, blank=True, default=0, validators=[MinValueValidator(0)], verbose_name='Счетчик скачиваний')
     private_level = models.CharField(null=False, blank=False, choices=PRIVATE_LEVEL_CHOICES, default='COMMON')
+    share_token = models.UUIDField(null=True, blank=True, unique=True, editable=False)
 
+    def save(self, *args, **kwargs):
+        if self.private_level == 'LINK_ONLY':
+            if self.share_token is None:
+                self.share_token = uuid.uuid4()
+        else:
+            self.share_token = None
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return f'File - {self.pk}: {self.description[:30]}'

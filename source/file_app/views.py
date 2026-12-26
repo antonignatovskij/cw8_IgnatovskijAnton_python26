@@ -27,6 +27,9 @@ def accessible_files(user):
     return files.filter(condition).distinct()
 
 
+def get_shared_file(token):
+    return get_object_or_404(File, private_level='LINK_ONLY', share_token=token)
+
 
 class FileListView(ListView):
     model = File
@@ -92,30 +95,55 @@ class FileDetailView(DetailView):
     context_object_name = 'file'
     template_name = 'file_app/detail.html'
 
+    def get_object(self, queryset=None):
+        token = self.kwargs.get('token')
+        if token is None:
+            return super().get_object(queryset)
+        return get_shared_file(token)
+
     def get_queryset(self):
         return accessible_files(self.request.user)
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         user = self.request.user
-        can_manage_access = self.object.private_level == 'PRIVATE' and (
-            user == self.object.author or user.has_perm('file_app.edit')
+        file = self.object
+        is_author = user == file.author
+        token = self.kwargs.get('token')
+
+        if token is None:
+            context['download_url'] = reverse('file_app:file_download', kwargs={'pk': file.pk})
+        else:
+            context['download_url'] = reverse('file_app:file_download_by_link', kwargs={'token': token})
+
+        can_manage_file = token is None or is_author or user.has_perm('file_app.view')
+        context['can_edit'] = can_manage_file and (is_author or user.has_perm('file_app.edit'))
+        context['can_delete'] = can_manage_file and (is_author or user.has_perm('file_app.delete'))
+
+        can_manage_access = file.private_level == 'PRIVATE' and (
+            is_author or user.has_perm('file_app.edit')
         )
         context['can_manage_access'] = can_manage_access
         if can_manage_access:
-            context['private_users'] = self.object.private_users.select_related('user')
+            context['private_users'] = file.private_users.select_related('user')
+        if is_author and file.private_level == 'LINK_ONLY' and file.share_token:
+            path = reverse('file_app:file_by_link', kwargs={'token': file.share_token})
+            context['share_url'] = self.request.build_absolute_uri(path)
         return context
 
 
 class FileDownloadView(View):
-    def get(self, request, pk):
-        file = get_object_or_404(accessible_files(request.user), pk=pk)
+    def get(self, request, pk=None, token=None):
+        if token is None:
+            file = get_object_or_404(accessible_files(request.user), pk=pk)
+        else:
+            file = get_shared_file(token)
         try:
             stream = file.file.open('rb')
         except (ValueError, FileNotFoundError):
             raise Http404('Файл не найден')
         response = FileResponse(stream, as_attachment=True)
-        File.objects.filter(pk=pk).update(downloads_counter=Coalesce('downloads_counter', 0) + 1)
+        File.objects.filter(pk=file.pk).update(downloads_counter=Coalesce('downloads_counter', 0) + 1)
         return response
 
 

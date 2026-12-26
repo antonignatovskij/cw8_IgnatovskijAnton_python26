@@ -12,14 +12,21 @@
             {% include 'partial/file_counter.html' %}
 
             <div class="d-flex flex-wrap gap-2">
-                <a class="btn btn-primary" href="{% url 'file_app:file_download' file.pk %}">Скачать</a>
-                {% if file.author == request.user or perms.file_app.edit %}
+                <a class="btn btn-primary" href="{{ download_url }}">Скачать</a>
+                {% if can_edit %}
                     <a class="btn btn-outline-secondary" href="{% url 'file_app:file_update' file.pk %}">Редактировать</a>
                 {% endif %}
-                {% if file.author == request.user or perms.file_app.delete %}
+                {% if can_delete %}
                     <a class="btn btn-outline-danger" href="{% url 'file_app:file_delete' file.pk %}">Удалить</a>
                 {% endif %}
             </div>
+
+            {% if share_url %}
+                <p class="mt-3 mb-0">
+                    Ссылка для доступа
+                    <a class="text-break" href="{{ share_url }}">{{ share_url }}</a>
+                </p>
+            {% endif %}
         </div>
     </article>
 

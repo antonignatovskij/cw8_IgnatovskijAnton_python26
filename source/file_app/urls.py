@@ -24,4 +24,6 @@ urlpatterns = [
     path('files/download/<int:pk>/', FileDownloadView.as_view(), name='file_download'),
     path('files/<int:pk>/access/', PrivateAccessAddView.as_view(), name='access_add'),
     path('files/<int:pk>/access/<int:access_pk>/', PrivateAccessRemoveView.as_view(), name='access_remove'),
+    path('files/link/<uuid:token>/', FileDetailView.as_view(), name='file_by_link'),
+    path('files/link/<uuid:token>/download/', FileDownloadView.as_view(), name='file_download_by_link'),
 ]

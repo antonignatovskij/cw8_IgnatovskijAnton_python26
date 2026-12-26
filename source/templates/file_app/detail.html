@@ -19,18 +19,40 @@
                 {% if file.author == request.user or perms.file_app.delete %}
                     <a class="btn btn-outline-danger" href="{% url 'file_app:file_delete' file.pk %}">Удалить</a>
                 {% endif %}
-
-            </div>
-            <div class="d-flex flex-wrap gap-2">
-                {% if file.author == request.user or perms.file_app.edit and file.private_level == 'PRIVATE' %}
-                    <div>
-                        {% for p_user in private_users %}
-                            {{ p_user.username }}
-                        {% endfor %}
-                    </div>
-                {% endif %}
             </div>
         </div>
     </article>
-    <script src="{% static 'js/private_regulator.js' %}" type="application/javascript"></script>
+
+    {% if can_manage_access %}
+        <section class="card mt-3" aria-labelledby="private-access-title">
+            <div class="card-body">
+                <h2 class="h5" id="private-access-title">Управление доступом</h2>
+
+                <ul class="list-group mb-3" id="private-users">
+                    {% for access in private_users %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center gap-2">
+                            <a class="text-break" href="{% url 'accounts:profile' access.user_id %}">{{ access.user.get_username }}</a>
+                            <button class="btn btn-sm btn-outline-danger" type="button"
+                                    data-remove-url="{% url 'file_app:access_remove' file.pk access.pk %}"
+                                    aria-label="Удалить доступ для {{ access.user.get_username }}">Удалить</button>
+                        </li>
+                    {% empty %}
+                        <li class="list-group-item text-body-secondary" id="private-users-empty">Доступ пока никому не выдан.</li>
+                    {% endfor %}
+                </ul>
+
+                <form class="col-lg-6" id="private-access-form" method="post"
+                      action="{% url 'file_app:access_add' file.pk %}">
+                    {% csrf_token %}
+                    <label class="form-label" for="private-access-username">Имя пользователя</label>
+                    <div class="input-group">
+                        <input class="form-control" id="private-access-username" name="username" maxlength="150" aria-describedby="private-access-error" required>
+                        <button class="btn btn-primary" type="submit">Добавить</button>
+                    </div>
+                    <div class="text-danger small" id="private-access-error" role="alert"></div>
+                </form>
+            </div>
+        </section>
+        <script src="{% static 'js/private_regulator.js' %}"></script>
+    {% endif %}
 {% endblock %}

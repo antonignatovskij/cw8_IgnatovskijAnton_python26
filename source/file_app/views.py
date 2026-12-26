@@ -97,8 +97,13 @@ class FileDetailView(DetailView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        if self.request.user == self.object.author:
-            context['private_users'] = self.object.private_users.all()
+        user = self.request.user
+        can_manage_access = self.object.private_level == 'PRIVATE' and (
+            user == self.object.author or user.has_perm('file_app.edit')
+        )
+        context['can_manage_access'] = can_manage_access
+        if can_manage_access:
+            context['private_users'] = self.object.private_users.select_related('user')
         return context
 
 
@@ -187,7 +192,11 @@ class PrivateAccessAddView(APIView):
         access, created = file.private_users.get_or_create(user=user)
         if not created:
             return Response({'detail': 'Доступ уже выдан'}, status=409)
-        return Response({'username': user.get_username()}, status=201)
+        return Response({
+            'username': user.get_username(),
+            'profile_url': reverse('accounts:profile', args=[user.pk]),
+            'remove_url': reverse('file_app:access_remove', args=[file.pk, access.pk]),
+        }, status=201)
 
 
 class PrivateAccessRemoveView(APIView):

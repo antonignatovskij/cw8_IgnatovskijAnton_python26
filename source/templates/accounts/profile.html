@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block title %}{{ user.get_username }} · Файлы{% endblock %}
-
+{% block creation %}<a class="btn btn-primary me-5" href="{% url 'file_app:file_create' %}">Загрузить файл</a>{% endblock %}
 {% block content %}
     <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
         {% if user.avatar %}

@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 
 {% block title %}Редактирование файла · Файлы{% endblock %}
-
+{% block creation %}<a class="btn btn-primary me-5" href="{% url 'file_app:file_create' %}">Загрузить файл</a>{% endblock %}
 {% block content %}
     <div class="col-lg-7">
         <h1 class="h3">Редактировать файл</h1>

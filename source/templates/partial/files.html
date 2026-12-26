@@ -8,6 +8,12 @@
                     </h2>
                     {% include 'partial/file_counter.html' %}
                     <a class="btn btn-sm btn-outline-primary" href="{% url 'file_app:file_download' file.pk %}">Скачать</a>
+                    {% if file.author == request.user or perms.file_app.edit %}
+                        <a class="btn btn-sm btn-outline-secondary" href="{% url 'file_app:file_update' file.pk %}">Редактировать</a>
+                    {% endif %}
+                    {% if file.author == request.user or perms.file_app.delete %}
+                        <a class="btn btn-sm btn-outline-danger" href="{% url 'file_app:file_delete' file.pk %}">Удалить</a>
+                    {% endif %}
                 </div>
             </article>
         </div>

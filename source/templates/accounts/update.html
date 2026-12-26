@@ -2,6 +2,7 @@
 {% load i18n %}
 
 {% block title %}Редактирование профиля · Файлы{% endblock %}
+{% block creation %}<a class="btn btn-primary me-5" href="{% url 'file_app:file_create' %}">Загрузить файл</a>{% endblock %}
 
 {% block content %}
     <div class="col-lg-7">

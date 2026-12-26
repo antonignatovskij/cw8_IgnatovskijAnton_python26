@@ -1,4 +1,4 @@
-<nav class="d-flex flex-wrap gap-2 mt-3" aria-label="Страницы файлов">
+<nav class="d-flex flex-wrap gap-2 mt-3 mb-3" aria-label="Страницы файлов">
     {% if page_obj.has_previous %}
         <a class="btn btn-outline-secondary" href="{% querystring page=1 %}">В начало</a>
         <a class="btn btn-outline-secondary" href="{% querystring page=page_obj.previous_page_number %}">Назад</a>

@@ -2,7 +2,7 @@
 {% load i18n %}
 
 {% block title %}Вход · Файлы{% endblock %}
-
+{% block creation %}<a class="btn btn-primary me-5" href="{% url 'file_app:file_create' %}">Загрузить файл</a>{% endblock %}
 {% block content %}
     <div class="col-lg-5">
         <h1 class="h3">Вход</h1>

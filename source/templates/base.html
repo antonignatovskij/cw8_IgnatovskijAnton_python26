@@ -12,6 +12,7 @@
     <nav class="container" aria-label="Основная навигация">
         <a class="navbar-brand" href="{% url 'file_app:file_list' %}">Файлы</a>
         <div class="d-flex align-items-center gap-2">
+            {% block creation %}{% endblock %}
             {% if request.user.is_authenticated %}
                 <a class="nav-link" href="{% url 'accounts:profile' request.user.pk %}">Мой профиль</a>
                 <form method="post" action="{% url 'accounts:logout' %}">

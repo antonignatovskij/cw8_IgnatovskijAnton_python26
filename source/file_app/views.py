@@ -1,3 +1,5 @@
+
+from django.contrib.auth import get_user_model
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.db.models import Q
 from django.db.models.functions import Coalesce
@@ -6,6 +8,9 @@ from django.shortcuts import get_object_or_404
 from django.urls import reverse, reverse_lazy
 from django.views import View
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
+from rest_framework.views import APIView
 
 from file_app.forms import FileForm, SearchForm
 from file_app.models import File
@@ -15,11 +20,12 @@ def accessible_files(user):
     files = File.objects.all()
     if user.has_perm('file_app.view'):
         return files
-
     condition = Q(private_level='COMMON')
     if user.is_authenticated:
         condition |= Q(author=user)
-    return files.filter(condition)
+        condition |= Q(private_level='PRIVATE', private_users__user=user)
+    return files.filter(condition).distinct()
+
 
 
 class FileListView(ListView):
@@ -89,6 +95,12 @@ class FileDetailView(DetailView):
     def get_queryset(self):
         return accessible_files(self.request.user)
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        if self.request.user == self.object.author:
+            context['private_users'] = self.object.private_users.all()
+        return context
+
 
 class FileDownloadView(View):
     def get(self, request, pk):
@@ -155,3 +167,37 @@ class FileDeleteView(PermissionRequiredMixin, DeleteView):
 
     def has_permission(self):
         return super().has_permission() or self.get_object().author == self.request.user
+
+
+
+
+
+class PrivateAccessAddView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request, pk):
+        files = File.objects.filter(private_level='PRIVATE')
+        if not request.user.has_perm('file_app.edit'):
+            files = files.filter(author=request.user)
+        file = get_object_or_404(files, pk=pk)
+        username = request.data.get('username', '').strip()
+        user = get_user_model().objects.filter(username=username).first()
+        if user is None:
+            return Response({'detail': 'Пользователь не найден'}, status=404)
+        access, created = file.private_users.get_or_create(user=user)
+        if not created:
+            return Response({'detail': 'Доступ уже выдан'}, status=409)
+        return Response({'username': user.get_username()}, status=201)
+
+
+class PrivateAccessRemoveView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def delete(self, request, pk, access_pk):
+        files = File.objects.filter(private_level='PRIVATE')
+        if not request.user.has_perm('file_app.edit'):
+            files = files.filter(author=request.user)
+        file = get_object_or_404(files, pk=pk)
+        access = get_object_or_404(file.private_users, pk=access_pk)
+        access.delete()
+        return Response(status=204)

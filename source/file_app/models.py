@@ -38,3 +38,15 @@ class File(models.Model):
             ('delete', 'Право удалить файл'),
             ('view', 'скачивать и просматривать любые файлы')
         ]
+
+class PrivateFileAccess(models.Model):
+    user = models.ForeignKey(get_user_model(), on_delete=models.CASCADE, related_name='access_to_file')
+    file = models.ForeignKey(File, on_delete=models.CASCADE, related_name='private_users')
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=['user', 'file'],
+                name='unique_private_file_access',
+            ),
+        ]

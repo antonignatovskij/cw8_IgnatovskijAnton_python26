@@ -7,6 +7,8 @@ from file_app.views import (
     FileDeleteView,
     FileDetailView,
     FileDownloadView,
+    PrivateAccessAddView,
+    PrivateAccessRemoveView,
 )
 
 app_name = 'file_app'
@@ -20,4 +22,6 @@ urlpatterns = [
     path('files/delete/<int:pk>/', FileDeleteView.as_view(), name='file_delete'),
     path('files/detail/<int:pk>/', FileDetailView.as_view(), name='file_detail'),
     path('files/download/<int:pk>/', FileDownloadView.as_view(), name='file_download'),
+    path('files/<int:pk>/access/', PrivateAccessAddView.as_view(), name='access_add'),
+    path('files/<int:pk>/access/<int:access_pk>/', PrivateAccessRemoveView.as_view(), name='access_remove'),
 ]

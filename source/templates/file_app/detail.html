@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-
+{% load static %}
 {% block title %}{{ file.description }} · Файлы{% endblock %}
 {% block creation %}<a class="btn btn-primary me-5" href="{% url 'file_app:file_create' %}">Загрузить файл</a>{% endblock %}
 
@@ -19,7 +19,18 @@
                 {% if file.author == request.user or perms.file_app.delete %}
                     <a class="btn btn-outline-danger" href="{% url 'file_app:file_delete' file.pk %}">Удалить</a>
                 {% endif %}
+
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                {% if file.author == request.user or perms.file_app.edit and file.private_level == 'PRIVATE' %}
+                    <div>
+                        {% for p_user in private_users %}
+                            {{ p_user.username }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
             </div>
         </div>
     </article>
+    <script src="{% static 'js/private_regulator.js' %}" type="application/javascript"></script>
 {% endblock %}

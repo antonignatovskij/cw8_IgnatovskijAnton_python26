@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}Редактирование профиля · Файлы{% endblock %}
+
+{% block content %}
+    <div class="col-lg-7">
+        <h1 class="h3">Редактировать профиль</h1>
+        {% url 'accounts:profile' object.pk as cancel_url %}
+        {% language 'ru' %}
+            {% include 'partial/form.html' %}
+        {% endlanguage %}
+    </div>
+{% endblock %}

@@ -2,7 +2,7 @@
 <p>
     Автор:
     {% if file.author %}
-        <a href="{% url 'user_detail' file.author_id %}">{{ file.author.get_username }}</a>
+        <a href="{% url 'accounts:profile' file.author_id %}">{{ file.author.get_username }}</a>
     {% else %}
         Аноним
     {% endif %}

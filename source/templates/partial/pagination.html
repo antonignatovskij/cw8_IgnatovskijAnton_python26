@@ -6,7 +6,7 @@
 
     <form class="input-group w-auto" method="get">
         {% if form.search.value %}<input type="hidden" name="search" value="{{ form.search.value }}">{% endif %}
-        <input type="hidden" name="sort" value="{{ sort }}">
+        {% if sort %}<input type="hidden" name="sort" value="{{ sort }}">{% endif %}
         <label class="input-group-text" for="page">Страница</label>
         <input class="form-control" id="page" type="number" name="page"
                min="1" max="{{ paginator.num_pages }}" value="{{ page_obj.number }}" required>

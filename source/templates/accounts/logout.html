@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+
+{% block title %}Выход · Файлы{% endblock %}
+
+{% block content %}
+    <h1 class="h3">Вы вышли из аккаунта</h1>
+    <a class="btn btn-primary" href="{% url 'accounts:login' %}">Войти</a>
+    <a class="btn btn-outline-secondary" href="{% url 'file_app:file_list' %}">К списку файлов</a>
+{% endblock %}

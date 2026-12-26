@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}Вход · Файлы{% endblock %}
+
+{% block content %}
+    <div class="col-lg-5">
+        <h1 class="h3">Вход</h1>
+        {% include 'partial/form.html' with submit_label='Войти' %}
+    </div>
+{% endblock %}

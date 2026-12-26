@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}Регистрация · Файлы{% endblock %}
+
+{% block content %}
+    <div class="col-lg-7">
+        <h1 class="h3">Регистрация</h1>
+        {% language 'ru' %}
+            {% include 'partial/form.html' with submit_label='Зарегистрироваться' %}
+        {% endlanguage %}
+    </div>
+{% endblock %}

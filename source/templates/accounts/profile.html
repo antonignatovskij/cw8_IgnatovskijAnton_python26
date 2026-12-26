@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ user.get_username }} · Файлы{% endblock %}
+
+{% block content %}
+    <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
+        {% if user.avatar %}
+            <img class="rounded border object-fit-cover" src="{{ user.avatar.url }}"
+                 alt="Фото профиля {{ user.get_username }}" width="96" height="96">
+        {% else %}
+            <img class="rounded border" src="{% static 'accounts/avatar-placeholder.png' %}"
+                 alt="Фото профиля не добавлено" width="96" height="96">
+        {% endif %}
+        <div>
+            <h1 class="h3 text-break">{{ user.get_username }}</h1>
+            {% if user.get_full_name %}
+                <p class="mb-2">{{ user.get_full_name }}</p>
+            {% endif %}
+            {% if request.user.pk == user.pk %}
+                <a class="btn btn-outline-secondary btn-sm" href="{% url 'accounts:update' user.pk %}">
+                    Редактировать профиль
+                </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <h2 class="h4 mb-3">Загруженные файлы</h2>
+    {% include 'partial/files.html' %}
+    {% if is_paginated %}
+        {% include 'partial/pagination.html' %}
+    {% endif %}
+{% endblock %}

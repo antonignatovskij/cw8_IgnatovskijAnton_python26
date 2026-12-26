@@ -1,7 +1,10 @@
 {% load django_bootstrap5 %}
 <form method="post"{% if form.is_multipart %} enctype="multipart/form-data"{% endif %}>
     {% csrf_token %}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
     {% bootstrap_form form %}
-    <button class="btn btn-primary" type="submit">Сохранить</button>
-    <a class="btn btn-outline-secondary" href="{{ cancel_url }}">Отмена</a>
+    <button class="btn btn-primary" type="submit">{{ submit_label|default:'Сохранить' }}</button>
+    {% if cancel_url %}
+        <a class="btn btn-outline-secondary" href="{{ cancel_url }}">Отмена</a>
+    {% endif %}
 </form>

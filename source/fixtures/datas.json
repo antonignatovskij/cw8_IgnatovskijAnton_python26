@@ -7,7 +7,9 @@
     "description": "sdasdadsasda",
     "author": null,
     "created_at": "2026-12-26T07:16:36.324Z",
-    "downloads_counter": 5
+    "downloads_counter": 5,
+    "private_level": "COMMON",
+    "share_token": null
   }
 },
 {
@@ -18,7 +20,9 @@
     "description": "дд",
     "author": 1,
     "created_at": "2026-12-26T08:53:22.985Z",
-    "downloads_counter": 1
+    "downloads_counter": 1,
+    "private_level": "COMMON",
+    "share_token": null
   }
 },
 {
@@ -29,7 +33,9 @@
     "description": "123",
     "author": 1,
     "created_at": "2026-12-26T09:15:00.066Z",
-    "downloads_counter": 2
+    "downloads_counter": 2,
+    "private_level": "COMMON",
+    "share_token": null
   }
 },
 {
@@ -40,7 +46,9 @@
     "description": "3232",
     "author": 2,
     "created_at": "2026-12-26T09:20:08.433Z",
-    "downloads_counter": 2
+    "downloads_counter": 2,
+    "private_level": "COMMON",
+    "share_token": null
   }
 },
 {
@@ -51,7 +59,9 @@
     "description": "asddsaadsdsa",
     "author": 2,
     "created_at": "2026-12-26T09:20:20.368Z",
-    "downloads_counter": 3
+    "downloads_counter": 3,
+    "private_level": "COMMON",
+    "share_token": null
   }
 },
 {
@@ -62,7 +72,9 @@
     "description": "saddasdas",
     "author": 2,
     "created_at": "2026-12-26T09:20:31.450Z",
-    "downloads_counter": 1
+    "downloads_counter": 1,
+    "private_level": "PRIVATE",
+    "share_token": null
   }
 },
 {
@@ -73,7 +85,9 @@
     "description": "test 3",
     "author": 3,
     "created_at": "2026-12-26T09:21:28.349Z",
-    "downloads_counter": 1
+    "downloads_counter": 1,
+    "private_level": "PRIVATE",
+    "share_token": null
   }
 },
 {
@@ -84,7 +98,9 @@
     "description": "asas3",
     "author": 3,
     "created_at": "2026-12-26T09:21:40.835Z",
-    "downloads_counter": 1
+    "downloads_counter": 1,
+    "private_level": "COMMON",
+    "share_token": null
   }
 },
 {
@@ -95,7 +111,9 @@
     "description": "as user3",
     "author": 4,
     "created_at": "2026-12-26T09:22:26.164Z",
-    "downloads_counter": 1
+    "downloads_counter": 1,
+    "private_level": "PRIVATE",
+    "share_token": null
   }
 },
 {
@@ -106,7 +124,9 @@
     "description": "test test",
     "author": 4,
     "created_at": "2026-12-26T09:22:38.484Z",
-    "downloads_counter": 1
+    "downloads_counter": 2,
+    "private_level": "HIDDEN",
+    "share_token": null
   }
 },
 {
@@ -117,7 +137,9 @@
     "description": "asassa",
     "author": 4,
     "created_at": "2026-12-26T09:22:50.471Z",
-    "downloads_counter": 0
+    "downloads_counter": 0,
+    "private_level": "COMMON",
+    "share_token": null
   }
 },
 {
@@ -125,10 +147,180 @@
   "pk": 13,
   "fields": {
     "file": "user_files/ava_1_iGavbPa.jpeg",
-    "description": "asassasa",
+    "description": "asassasa123123",
     "author": 5,
     "created_at": "2026-12-26T09:26:41.652Z",
-    "downloads_counter": 0
+    "downloads_counter": 0,
+    "private_level": "HIDDEN",
+    "share_token": null
+  }
+},
+{
+  "model": "file_app.file",
+  "pk": 14,
+  "fields": {
+    "file": "user_files/clothing_X5W3saQ.jpg",
+    "description": "asd",
+    "author": 6,
+    "created_at": "2026-12-26T12:48:11.975Z",
+    "downloads_counter": 0,
+    "private_level": "COMMON",
+    "share_token": null
+  }
+},
+{
+  "model": "file_app.file",
+  "pk": 15,
+  "fields": {
+    "file": "user_files/mebel_ayko148.jpeg",
+    "description": "aggaga",
+    "author": 6,
+    "created_at": "2026-12-26T12:48:24.129Z",
+    "downloads_counter": 0,
+    "private_level": "LINK_ONLY",
+    "share_token": "95982b86-a367-464f-9c25-04dbcc3b43ae"
+  }
+},
+{
+  "model": "file_app.file",
+  "pk": 16,
+  "fields": {
+    "file": "user_files/mebel_XhwIKm0.jpeg",
+    "description": "asddasdas",
+    "author": 6,
+    "created_at": "2026-12-26T12:48:40.878Z",
+    "downloads_counter": 0,
+    "private_level": "COMMON",
+    "share_token": null
+  }
+},
+{
+  "model": "file_app.file",
+  "pk": 17,
+  "fields": {
+    "file": "user_files/ava_2.jpeg",
+    "description": "sadsdadsa",
+    "author": 6,
+    "created_at": "2026-12-26T12:48:51.279Z",
+    "downloads_counter": 0,
+    "private_level": "COMMON",
+    "share_token": null
+  }
+},
+{
+  "model": "file_app.file",
+  "pk": 18,
+  "fields": {
+    "file": "user_files/mebel_CKUnQCS.jpeg",
+    "description": "adad221311",
+    "author": 6,
+    "created_at": "2026-12-26T12:49:03.035Z",
+    "downloads_counter": 0,
+    "private_level": "COMMON",
+    "share_token": null
+  }
+},
+{
+  "model": "file_app.file",
+  "pk": 19,
+  "fields": {
+    "file": "user_files/mebel_0uAyZ49.jpeg",
+    "description": "rwsr",
+    "author": 6,
+    "created_at": "2026-12-26T12:49:14.338Z",
+    "downloads_counter": 0,
+    "private_level": "PRIVATE",
+    "share_token": null
+  }
+},
+{
+  "model": "file_app.file",
+  "pk": 20,
+  "fields": {
+    "file": "user_files/clothing_cvU9kmL.jpg",
+    "description": "asddsa",
+    "author": 6,
+    "created_at": "2026-12-26T13:16:27.094Z",
+    "downloads_counter": 0,
+    "private_level": "LINK_ONLY",
+    "share_token": "3cf0c307-b0d9-484a-9840-1fabbce65950"
+  }
+},
+{
+  "model": "file_app.file",
+  "pk": 21,
+  "fields": {
+    "file": "user_files/drugoe_cmXuD8h.jpeg",
+    "description": "asassa44444",
+    "author": 6,
+    "created_at": "2026-12-26T13:18:06.019Z",
+    "downloads_counter": 3,
+    "private_level": "LINK_ONLY",
+    "share_token": "81a8f319-d8a8-4473-92aa-dab3a6ecfa40"
+  }
+},
+{
+  "model": "file_app.privatefileaccess",
+  "pk": 2,
+  "fields": {
+    "user": 2,
+    "file": 7
+  }
+},
+{
+  "model": "file_app.privatefileaccess",
+  "pk": 3,
+  "fields": {
+    "user": 3,
+    "file": 7
+  }
+},
+{
+  "model": "file_app.privatefileaccess",
+  "pk": 4,
+  "fields": {
+    "user": 4,
+    "file": 7
+  }
+},
+{
+  "model": "file_app.privatefileaccess",
+  "pk": 5,
+  "fields": {
+    "user": 2,
+    "file": 10
+  }
+},
+{
+  "model": "file_app.privatefileaccess",
+  "pk": 6,
+  "fields": {
+    "user": 1,
+    "file": 10
+  }
+},
+{
+  "model": "file_app.privatefileaccess",
+  "pk": 7,
+  "fields": {
+    "user": 1,
+    "file": 19
+  }
+},
+{
+  "model": "file_app.privatefileaccess",
+  "pk": 8,
+  "fields": {
+    "user": 2,
+    "file": 19
+  }
+},
+{
+  "model": "file_app.privatefileaccess",
+  "pk": 9,
+  "fields": {
+    "user": 5,
+    "file": 19
   }
 }
 ]

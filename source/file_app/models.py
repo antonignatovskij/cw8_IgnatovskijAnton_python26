@@ -18,9 +18,15 @@ class File(models.Model):
     created_at = models.DateTimeField(auto_now_add=True, verbose_name='Дата создания')
     downloads_counter = models.IntegerField(null=True, blank=True, default=0, validators=[MinValueValidator(0)], verbose_name='Счетчик скачиваний')
 
+
+
     def __str__(self):
         return f'File - {self.pk}: {self.description[:30]}'
 
     class Meta:
         verbose_name = 'Файл'
         verbose_name_plural = 'Файлы'
+        permissions = [
+            ('edit', 'Право изменить файл'),
+            ('delete', 'Право удалить файл')
+        ]

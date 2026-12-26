@@ -1,3 +1,4 @@
+from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.db.models.functions import Coalesce
 from django.http import FileResponse, Http404, HttpResponseNotAllowed
 from django.shortcuts import get_object_or_404
@@ -70,16 +71,24 @@ class FileCreateView(CreateView):
         return reverse('file_app:file_detail', kwargs={'pk': self.object.pk})
 
 
-class FileUpdateView(UpdateView):
+class FileUpdateView(PermissionRequiredMixin, UpdateView):
     model = File
     form_class = FileForm
     template_name = 'file_app/update.html'
+    permission_required = 'file_app.edit'
+
+    def has_permission(self):
+        return super().has_permission() or self.get_object().author == self.request.user
 
     def get_success_url(self):
         return reverse('file_app:file_detail', kwargs={'pk': self.object.pk})
 
 
-class FileDeleteView(DeleteView):
+class FileDeleteView(PermissionRequiredMixin, DeleteView):
     model = File
     success_url = reverse_lazy('file_app:file_list')
     template_name = 'file_app/delete.html'
+    permission_required = 'file_app.delete'
+
+    def has_permission(self):
+        return super().has_permission() or self.get_object().author == self.request.user

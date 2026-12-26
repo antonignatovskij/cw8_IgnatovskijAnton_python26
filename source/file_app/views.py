@@ -13,6 +13,9 @@ from file_app.models import File
 
 def accessible_files(user):
     files = File.objects.all()
+    if user.has_perm('file_app.view'):
+        return files
+
     condition = Q(private_level='COMMON')
     if user.is_authenticated:
         condition |= Q(author=user)
@@ -67,7 +70,8 @@ class AccessibleForMeView(ListView):
         if self.form.is_valid():
             search = self.form.cleaned_data['search'].lower()
             if search:
-                return [file for file in files if search in file.description.lower()]
+                common_files = files.filter(private_level='COMMON')
+                return [file for file in common_files if search in file.description.lower()]
         return files
 
     def get_context_data(self, *args, **kwargs):
@@ -88,7 +92,7 @@ class FileDetailView(DetailView):
 
 class FileDownloadView(View):
     def get(self, request, pk):
-        file = get_object_or_404(File, pk=pk)
+        file = get_object_or_404(accessible_files(request.user), pk=pk)
         try:
             stream = file.file.open('rb')
         except (ValueError, FileNotFoundError):

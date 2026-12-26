@@ -35,5 +35,6 @@ class File(models.Model):
         verbose_name_plural = 'Файлы'
         permissions = [
             ('edit', 'Право изменить файл'),
-            ('delete', 'Право удалить файл')
+            ('delete', 'Право удалить файл'),
+            ('view', 'скачивать и просматривать любые файлы')
         ]

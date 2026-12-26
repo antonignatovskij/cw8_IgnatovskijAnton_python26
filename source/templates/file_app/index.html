@@ -3,7 +3,7 @@
 {% block content %}
 
     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-        <h1 class="h3 mb-0">Список файлов</h1>
+        <h1 class="h3 mb-0">{% block list_title %}Список файлов{% endblock %}</h1>
         <a class="btn btn-primary" href="{% url 'file_app:file_create' %}">Загрузить файл</a>
     </div>
 

@@ -6,7 +6,8 @@ from file_app.models import File
 class FileForm(forms.ModelForm):
     class Meta:
         model = File
-        fields = ('file', 'description')
+        fields = ('file', 'description', 'private_level')
+        labels = {'private_level': 'Общий доступ'}
         widgets = {
             'file': forms.FileInput,
             'description': forms.Textarea(attrs={'rows': 4}),

@@ -4,6 +4,13 @@ from django.db import models
 
 # Create your models here.
 
+PRIVATE_LEVEL_CHOICES = [
+    ('COMMON', 'Общий'),
+    ('HIDDEN', 'Скрытый'),
+    ('LINK_ONLY', 'Доступ по ссылке'),
+    ('PRIVATE', 'Приватный'),
+]
+
 class File(models.Model):
     file = models.FileField(null=False, blank=False, upload_to='user_files', verbose_name='Файл')
     description = models.TextField(max_length=500, null=False, blank=False, verbose_name='Подпись к файлу')
@@ -17,7 +24,7 @@ class File(models.Model):
     )
     created_at = models.DateTimeField(auto_now_add=True, verbose_name='Дата создания')
     downloads_counter = models.IntegerField(null=True, blank=True, default=0, validators=[MinValueValidator(0)], verbose_name='Счетчик скачиваний')
-
+    private_level = models.CharField(null=False, blank=False, choices=PRIVATE_LEVEL_CHOICES, default='COMMON')
 
 
     def __str__(self):

@@ -10,7 +10,13 @@
 <body class="bg-body-tertiary">
 <header class="navbar bg-body border-bottom">
     <nav class="container" aria-label="Основная навигация">
-        <a class="navbar-brand" href="{% url 'file_app:file_list' %}">Файлы</a>
+        <div class="d-flex align-items-center gap-2">
+            <a class="navbar-brand me-0" href="{% url 'file_app:file_list' %}">Файлы</a>
+            {% block accessible %}
+                <a class="btn btn-sm btn-outline-secondary" href="{% url 'file_app:file_accessible' %}">Доступные мне</a>
+            {% endblock %}
+
+        </div>
         <div class="d-flex align-items-center gap-2">
             {% block creation %}{% endblock %}
             {% if request.user.is_authenticated %}

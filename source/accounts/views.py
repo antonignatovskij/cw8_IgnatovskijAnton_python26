@@ -31,6 +31,8 @@ class UserDetailView(DetailView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         files = self.object.files.order_by('-created_at', '-pk')
+        if self.request.user != self.object:
+            files = files.filter(private_level='COMMON')
         paginator = Paginator(files, self.paginate_related_by)
         page_number = self.request.GET.get('page', 1)
         page = paginator.get_page(page_number)

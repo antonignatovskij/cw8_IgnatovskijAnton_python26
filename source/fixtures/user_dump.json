@@ -1,0 +1,97 @@
+[
+{
+  "model": "accounts.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$u9Dk8jPfK7fffLrycEFDqV$gfyazvcESw8WKOCgte8V61gbJYuMV4mvSxLSztmKN/A=",
+    "last_login": "2026-12-26T08:55:08.418Z",
+    "is_superuser": true,
+    "username": "admin",
+    "first_name": "Антон",
+    "last_name": "Стимовский",
+    "email": "stimovskijanton@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-12-26T08:43:19.713Z",
+    "avatar": "user_pics/drugoe.jpeg",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$BA5BYeuBgybe67A8EiN88x$9NnpYsmVFVKaVa2fMTyXKN8ypFB/Ane72sX9UpsoblU=",
+    "last_login": "2026-12-26T09:19:47.802Z",
+    "is_superuser": false,
+    "username": "user1",
+    "first_name": "user1",
+    "last_name": "",
+    "email": "user1@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-26T09:16:03.783Z",
+    "avatar": "user_pics/mebel.jpeg",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 3,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$F2TL4PqjlAnqrCgzVy0WWi$dIv4iz9c/e475b9OvnXY3EUT+ePNi0aLGnTb4fpGUTU=",
+    "last_login": "2026-12-26T09:21:13.751Z",
+    "is_superuser": false,
+    "username": "user2",
+    "first_name": "",
+    "last_name": "user2",
+    "email": "user2@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-26T09:21:13.142Z",
+    "avatar": "",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 4,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$Zkgvoc5XYaY5BNUDa3vJo1$55bLAsYozOGXxMhpWOe1K480sCOVr7LAq0Ap5s2SysE=",
+    "last_login": "2026-12-26T09:26:05.201Z",
+    "is_superuser": false,
+    "username": "user3",
+    "first_name": "user3",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-26T09:22:13.986Z",
+    "avatar": "",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 5,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$rbYm60ornaLkqzSdremNvh$fqdc9aWozqj/AeHNgzvDZnkaHIOt9booqrFh0yUEXPg=",
+    "last_login": "2026-12-26T09:26:23.028Z",
+    "is_superuser": false,
+    "username": "user4",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-26T09:26:22.407Z",
+    "avatar": "user_pics/ava_2.jpeg",
+    "groups": [],
+    "user_permissions": []
+  }
+}
+]
